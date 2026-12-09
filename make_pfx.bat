@@ -29,7 +29,8 @@ echo Files created: certificate.pfx, certificate_PBE-SHA1-3DES.pfx
 echo ---------------------------------------------------
 
 chcp 65001
-powershell -ExecutionPolicy Bypass -File "openssl\ems.ps1" "%cd%" "תעודת SSL [%cn:star=*%]"
+set "%x: =%"
+powershell -ExecutionPolicy Bypass -File "openssl\ems.ps1" "%cd%" "תעודת SSL [%cn%]"
 start sendmail.msg
 
 timeout 5
